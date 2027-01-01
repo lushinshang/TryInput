@@ -53,6 +53,18 @@ final class TryInputController: IMKInputController {
         "]": "」"
     ]
 
+    /// 實體 keyCode 備援（避免部分 App 在 Ctrl 組合鍵下改變 charactersIgnoringModifiers）
+    private static let ctrlPunctuationKeyCodes: [UInt16: String] = [
+        43: "，", // ,
+        47: "。", // .
+        44: "？", // /
+        39: "、", // '
+        41: "；", // ;
+        18: "！", // 1
+        33: "「", // [
+        30: "」"  // ]
+    ]
+
     private static let shiftPunctuationMap: [String: String] = [
         "<": "，",
         ">": "。",
@@ -138,13 +150,13 @@ final class TryInputController: IMKInputController {
             return false
         }
 
-        // 中文模式下：Ctrl + 標點 → 全形標點（Ctrl + Shift + ; 為冒號 ：，Ctrl + ; 為分號 ；）
+        // 中文模式下：Ctrl + 標點 → 全形標點（優先比對字元，備援比對實體 keyCode）
         if flags.contains(.control) && !flags.contains(.command) && !flags.contains(.option) {
-            if flags.contains(.shift), chars == ";" || rawChars == ":" {
+            if flags.contains(.shift), chars == ";" || rawChars == ":" || keyCode == 41 {
                 commitTextWithPunctuation("：", client: textClient)
                 return true
             }
-            if let punct = Self.ctrlPunctuationMap[chars] {
+            if let punct = Self.ctrlPunctuationMap[chars] ?? Self.ctrlPunctuationKeyCodes[keyCode] {
                 commitTextWithPunctuation(punct, client: textClient)
                 return true
             }
