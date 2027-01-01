@@ -47,7 +47,7 @@ final class TryInputController: IMKInputController {
         ".": "。",
         "/": "？",
         "'": "、",
-        ";": "：",
+        ";": "；",
         "1": "！",
         "[": "「",
         "]": "」"
@@ -138,8 +138,12 @@ final class TryInputController: IMKInputController {
             return false
         }
 
-        // 中文模式下：Ctrl + 標點 → 全形標點（優先於 bypassFlags）
+        // 中文模式下：Ctrl + 標點 → 全形標點（Ctrl + Shift + ; 為冒號 ：，Ctrl + ; 為分號 ；）
         if flags.contains(.control) && !flags.contains(.command) && !flags.contains(.option) {
+            if flags.contains(.shift), chars == ";" || rawChars == ":" {
+                commitTextWithPunctuation("：", client: textClient)
+                return true
+            }
             if let punct = Self.ctrlPunctuationMap[chars] {
                 commitTextWithPunctuation(punct, client: textClient)
                 return true
