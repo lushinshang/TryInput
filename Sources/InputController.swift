@@ -163,6 +163,15 @@ final class TryInputController: IMKInputController {
             return false
         }
 
+        // 中文模式下：Option + ; → 全形分號 ；（避免部分終端機攔截 Ctrl + ;）
+        if flags.contains(.option) && !flags.contains(.command) && !flags.contains(.control) {
+            if keyCode == 41 || chars == ";" {
+                let punct = flags.contains(.shift) ? "：" : "；"
+                commitTextWithPunctuation(punct, client: textClient)
+                return true
+            }
+        }
+
         // 中文組字模式下：Option + Enter → macOS 內建 FoundationModels 本機整句校字
         if state == .composing
             && flags.contains(.option)

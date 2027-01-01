@@ -59,8 +59,8 @@ swiftc -O -module-cache-path build/swift-cache \
 | `Esc` | 清空組字／取消預覽 |
 | `Option + Enter` | 本機 AI 整句校字（虛線預覽） |
 | `Tab` | 長句聯想預覽（需先 `` `senton ``） |
-| `Ctrl + ;` | 全形分號 `；` |
-| `Shift + ;`／`Ctrl + Shift + ;` | 全形冒號 `：` |
+| `Ctrl + ;`／`Option + ;` | 全形分號 `；` |
+| `Shift + ;`／`Ctrl + Shift + ;`／`Option + Shift + ;` | 全形冒號 `：` |
 | `Ctrl`／`Shift` + `, . / ' 1 [ ]` | 全形標點 `，。？！、「」` |
 
 ## 授權與致謝
